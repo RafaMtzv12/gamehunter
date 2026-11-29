@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "gamehunter",
+    "name": "GameHunter",
     "slug": "gamehunter",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rafamtzv12.gamehunter"
     },
     "android": {
+      "package": "com.rafamtzv12.gamehunter",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#6C63FF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,6 +22,16 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "GameHunter usa la camara para tomar una foto de la portada del juego fisico.",
+          "photosPermission": "GameHunter abre tu galeria para elegir una foto de la portada del juego.",
+          "microphonePermission": false
+        }
+      ]
+    ]
   }
 }

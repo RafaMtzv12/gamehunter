@@ -1,58 +1,43 @@
 # Avance del proyecto: GameHunter
 
-Última actualización: 21 de noviembre de 2026 (después de la actividad 0007, consumo de API REST).
-Se actualizará en la sesión 7 (28 de noviembre) al integrar la cámara y las pestañas.
+Última actualización: 5 de diciembre de 2026 (entrega final).
 
-## Qué funciona
+## Estado: terminado
 
-### Pantalla Ofertas
-- Lista de 20 ofertas de juegos de PC obtenidas de la API de CheapShark (`/deals`).
-- Cada oferta muestra imagen, nombre, tienda, precio con descuento (o "GRATIS"), precio normal tachado y porcentaje de ahorro.
-- Nombre de la tienda obtenido de `/stores` (por ejemplo "Steam" en lugar del número 1).
-- Indicador de carga mientras llegan los datos.
-- Buscador por título del juego.
-- Paginación con el botón "Cargar 20 más", sin ofertas repetidas.
-- Jalar la lista hacia abajo para actualizarla.
+- [x] Pantalla Ofertas con la API de CheapShark: lista, buscador, "Cargar 20 más", jalar para actualizar y precio aproximado en pesos (actividad 0007).
+- [x] Pantalla Detalle: 8 datos, mínimo histórico y 5 tiendas más baratas.
+- [x] Manejo de errores sin internet: mensajes, "Reintentar" y la app no se cierra.
+- [x] Navegación con pestañas (Ofertas, Mis deseos, Captura, Ajustes) y Detalle en pila (sesión 7).
+- [x] Captura juego físico: foto de la portada con la cámara o la galería, explicación del permiso, funciona si se niega y botón para abrir ajustes si queda bloqueado (sesión 7).
+- [x] Identificar el juego buscando por título y eligiendo la portada digital; tabla de precios de todas las tiendas en US$ y MX$; comparación con el precio físico.
+- [x] Mis deseos: agregar, quitar y ver precios, guardado con AsyncStorage.
+- [x] Ajustes: tipo de cambio USD a MXN, tienda favorita, tema claro u oscuro y borrar datos, guardados con AsyncStorage.
+- [x] Precio aproximado en pesos con el tipo de cambio guardado.
+- [x] Última lista de ofertas guardada para mostrarla sin internet, indicando la fecha.
+- [x] Nombre e ícono propios (GameHunter, mira con un mando).
+- [x] README completo con capturas, tecnologías, cómo ejecutarlo y video.
+- [x] APK de prueba generado con EAS Build y publicado en Releases.
+- [x] Video demo de 2 a 3 minutos.
 
-### Pantalla Detalle
-- Se abre al tocar una oferta (React Navigation, navegación en pila).
-- Muestra 8 datos: tienda, precio normal, ahorro, calificación de la oferta, Metacritic, calificación de Steam, fecha de lanzamiento y último cambio de precio.
-- Sección "Historial y otras tiendas" con el precio mínimo histórico y las 5 tiendas más baratas (`/games?id=`).
-- Botón "Ver oferta en la tienda" que abre la oferta en el navegador.
+## Pruebas de la lista de revisión
 
-### Manejo de errores y sin internet
-- La app no se cierra sin internet y las peticiones no bloquean la interfaz (async/await con try/catch).
-- Sin conexión en la primera carga o en una búsqueda: pantalla de error con botón "Reintentar".
-- Si falla "Cargar 20 más" o la actualización, se muestra un aviso y la lista ya cargada se conserva.
-- Límite de 10 segundos por petición y mensajes distintos para sin internet, tiempo agotado y demasiadas peticiones (429).
-- Cada petición se identifica con un User-Agent propio (CheapShark lo exige) y pide datos frescos (sin caché).
+- [x] La app abre sin errores en un teléfono limpio (APK instalado desde cero).
+- [x] Funciona sin internet sin cerrarse y muestra mensaje.
+- [x] Los datos locales se conservan al reabrir (quitando la app de recientes).
+- [x] El permiso de la cámara se pide, se explica y se maneja si se niega o se bloquea.
+- [x] Nombre e ícono propios.
+- [x] README con capturas y video enlazado.
 
-## Qué falta
+## Decisiones técnicas
 
-- [ ] Navegación con pestañas: Ofertas, Mis deseos, Comparar en tienda y Ajustes (sesión 7).
-- [ ] Comparar en tienda: tomar o elegir una foto del juego en la tienda física con la cámara, pedir el permiso, explicar para qué se usa y comparar sin foto si se niega (sesión 7).
-- [ ] Mis deseos: agregar y quitar juegos de la lista de deseos, guardada con AsyncStorage.
-- [ ] Ajustes: tipo de cambio USD a MXN, tienda favorita y tema claro u oscuro, guardados con AsyncStorage.
-- [ ] Precio aproximado en pesos usando el tipo de cambio guardado.
-- [ ] Guardar la última lista de ofertas para mostrarla sin internet, indicando de cuándo es.
-- [ ] Nombre e ícono propios de la app (todavía son los de la plantilla).
-- [ ] README completo con capturas de cada pantalla, tecnologías y cómo ejecutarlo.
-- [ ] APK de prueba en Releases y video demo de 2 a 3 minutos (entrega final, 5 de diciembre).
+- El reconocimiento automático de la portada se dejó semiautomático: CheapShark solo busca por texto, el OCR en el teléfono no funciona en Expo Go y un servicio de IA en la nube necesitaría una llave dentro del APK, lo cual no es seguro.
+- Las peticiones piden datos frescos (sin caché) y la última lista se guarda a propósito con AsyncStorage para el modo sin internet.
+- El código se separó en archivos (api, almacen, contexto, tema, formato, componentes y una carpeta de pantallas) para que fuera más fácil de mantener.
 
-## Cómo probar el avance
+## Mejoras futuras
 
-```
-git clone https://github.com/RafaMtzv12/gamehunter.git
-cd gamehunter
-npm install
-npx expo start --tunnel
-```
-
-Escanear el código QR con Expo Go en un teléfono Android o iPhone.
-
-## Tecnologías
-
-- React Native con Expo SDK 58 y JavaScript.
-- React Navigation 7 (native-stack).
-- fetch, async/await y JSON para consumir la API REST de CheapShark (sin llave).
-- @expo/vector-icons (Ionicons) y react-native-safe-area-context.
+- Reconocer la portada automáticamente (OCR del título o IA de imágenes con un servidor propio).
+- Avisos cuando un juego de Mis deseos baje de precio.
+- Actualizar de un toque los precios de toda la lista de deseos.
+- Tipo de cambio automático desde una API de divisas.
+- Copiar las fotos a una carpeta permanente de la app y versión para iPhone.

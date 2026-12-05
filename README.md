@@ -11,7 +11,7 @@ Los precios de los juegos de PC cambian todos los días y están repartidos en m
 
 ## Video demo
 
-▶️ [Ver el video demo (2 a 3 minutos)](ENLACE_DEL_VIDEO)
+▶️ [Ver el video demo (2 a 3 minutos)](https://youtu.be/bo2LdS2K534)
 
 ## Descargar el APK
 

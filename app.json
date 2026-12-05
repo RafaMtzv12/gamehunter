@@ -32,6 +32,12 @@
           "microphonePermission": false
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9de80b9f-6c8b-49fd-9c93-d24ab0554559"
+      }
+    },
+    "owner": "rjmv12"
   }
 }
